@@ -1,0 +1,24 @@
+{
+  "id": "barrese-m-level-rook-equivalence-class",
+  "revision": 2,
+  "problem_ids": [
+    "barrese-m-level-rook-equivalence-class",
+    "barrese-prescribed-ordered-level-enumeration"
+  ],
+  "topic": "Counting all Ferrers boards in an m-level rook-equivalence class",
+  "title": "Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "We answer the problem of counting all boards in a rook class posed by Barrese, Loehr, Remmel and Sagan (arXiv:1508.05944v1, §6.2, p. 21) by summing counts of Ferrers boards with prescribed level totals. Each distinct order of the factorization roots contributes a Gaussian recurrence that counts the boards realizing that order. For area s and level size m, the sum needs only ⌈s/m⌉ roots and can count the members inside any rectangle.",
+  "summary": "Theorem 1 counts all members of an m-level rook class inside any rectangle. The proof uses the level factorization of Barrese, Loehr, Remmel and Sagan and a prescribed-profile count obtainable from Beck and Sanyal or Konan. RookClassCandidate.universal_formula gives the unrestricted count at padding lengths greater than the area. The shorter padding and rectangle refinement have written proofs and finite checks through area eight for m from one through four.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/RookClassCandidate.lean#L326"
+}

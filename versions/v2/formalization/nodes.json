@@ -1,0 +1,115 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:barrese-m-level-rook-equivalence-class:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "dc44a77dcd06fef386d395ef43e4d94a8f7b7788",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/RookClassCandidate.lean#L326"
+      },
+      "lineage": "collected:barrese-m-level-rook-equivalence-class:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "barrese-m-level-rook-equivalence-class",
+      "scope": "in_scope",
+      "statement": "Let $m\\ge1$ be an integer, $B$ a Ferrers board of area $s$, and\n$N\\ge\\lceil s/m\\rceil$, $u,h\\ge0$ integers. The number $K_m(B;u,h)$\nof boards of width at most $u$ and height at most $h$ with the same\n$m$-level rook numbers as $B$ is\n\\begin{equation}\n K_m(B;u,h)=\\sum_y F_m\\big((y_j-mj)_{0\\le j<N};u,h\\big),\n\\end{equation}\nwhere $y$ ranges once over each distinct ordering of the totals of $B$\nin levels $0$ through $N-1$ from below, increased by $mj$ in level $j$,\nand $F_m$ is the row count in \\eqref{transfer}.\nTaking $u=h=s$ counts the entire class.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan",
+      "toolchain": null,
+      "version": 2,
+      "work": "barrese-m-level-rook-equivalence-class"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:barrese-m-level-rook-equivalence-class:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "dc44a77dcd06fef386d395ef43e4d94a8f7b7788",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/RookClassCandidate.lean#L326"
+      },
+      "lineage": "collected:barrese-m-level-rook-equivalence-class:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "barrese-m-level-rook-equivalence-class",
+      "scope": "in_scope",
+      "statement": "For an integer $m\\ge1$ and a list $C$ of $t$ positive integers, the number of\nnormalized Ferrers boards with top-down nonempty $m$-level totals $C$\nequals the value $F_m(C^{\\rm rev};U,mt)$ of the recurrence \\eqref{transfer}.\nHere\n$C^{\\rm rev}$ reverses the list and $U$ is the last entry of $C$\n(or zero for the empty list).\nFor $n$ prescribed nonnegative top-down totals $D$ in a rectangle\nof width $n$ and height $mn$, the number is $F_m(D^{\\rm rev};n,mn)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan",
+      "toolchain": null,
+      "version": 2,
+      "work": "barrese-m-level-rook-equivalence-class"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:barrese-m-level-rook-equivalence-class:2:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "dc44a77dcd06fef386d395ef43e4d94a8f7b7788",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/RookClassCandidate.lean#L326"
+      },
+      "lineage": "collected:barrese-m-level-rook-equivalence-class:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "barrese-m-level-rook-equivalence-class",
+      "scope": "in_scope",
+      "statement": "For a Ferrers board of area $s$ and integer $m\\ge1$, pad its column\nheights $c_i$ on the left to length $M\\ge\\max(1,s)$, with $0\\le i<M$.\nPut $f_i=m\\lfloor c_i/m\\rfloor$. At the last index of each run of\nequal $f_i$, let $e_i$ be the sum of $c_k-f_k$ over that run, and\nput $e_i=0$ elsewhere. The multiset of $m(M-1-i)+f_i+e_i$ equals\nthe multiset of $mj+L_j$ for $0\\le j<M$, where $L_j$ counts cells\nin level $j$ from below. Thus these column data give the whole-class\nsum \\eqref{class} at $N=M$ without any restriction on remainders.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan",
+      "toolchain": null,
+      "version": 2,
+      "work": "barrese-m-level-rook-equivalence-class"
+    }
+  ]
+}

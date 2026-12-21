@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 71368,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "903580b70613e030fef92cf7ff234e21cf34c4f1372ac7286d7d1f05824958b2",
+      "sha256": "903580b70613e030fef92cf7ff234e21cf34c4f1372ac7286d7d1f05824958b2"
+    },
+    "source": {
+      "bytes": 9165,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "108015fcfbc40d57d6b7c19d8c380e51d60eda164cadd0cd8efb78f067c04679",
+      "sha256": "108015fcfbc40d57d6b7c19d8c380e51d60eda164cadd0cd8efb78f067c04679"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We answer the problem of counting all boards in a rook class posed by Barrese, Loehr, Remmel and Sagan (arXiv:1508.05944v1, §6.2, p. 21) by summing counts of Ferrers boards with prescribed level totals. Each distinct order of the factorization roots contributes a Gaussian recurrence that counts the boards realizing that order. For area s and level size m, the sum needs only ⌈s/m⌉ roots and can count the members inside any rectangle.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "dc44a77dcd06fef386d395ef43e4d94a8f7b7788",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/RookClassCandidate.lean#L326"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 71368,
+      "sha256": "903580b70613e030fef92cf7ff234e21cf34c4f1372ac7286d7d1f05824958b2",
+      "url": "/api/v1/collected-papers/barrese-m-level-rook-equivalence-class/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-21T11:40:07.609633551Z",
+    "record": "barrese-m-level-rook-equivalence-class",
+    "repository_name": "10.5281-zenodo.25486907-counting-all-boards-in-an-m-level-rook-class-an-answer-to-barrese-loehr",
+    "source": {
+      "bytes": 9165,
+      "sha256": "108015fcfbc40d57d6b7c19d8c380e51d60eda164cadd0cd8efb78f067c04679",
+      "url": "/api/v1/collected-papers/barrese-m-level-rook-equivalence-class/files/source?version=2"
+    },
+    "title": "Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-21T11:40:07.609633551Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "barrese-m-level-rook-equivalence-class"
+  }
+}

@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Ferrers boards; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Counting all boards in an $m$-level rook class\\
+\large An answer to Barrese, Loehr, Remmel and Sagan}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the problem of counting all boards in a rook class posed by
+Barrese, Loehr, Remmel and Sagan
+(arXiv:1508.05944v1, \S6.2, p.~21) by summing counts of Ferrers boards
+with prescribed level totals. Each distinct order of the factorization
+roots contributes a Gaussian recurrence that counts the boards realizing
+that order. For area $s$ and level size $m$, the sum needs only
+$\lceil s/m\rceil$ roots and can count the members inside any rectangle.
+\end{abstract}
+
+\section{Two counting problems}
+Barrese, Loehr, Remmel and Sagan write in \cite[\S6.2, p.~21]{bij},
+\begin{quote}
+However, it is an open problem to count the total number of Ferrers
+boards in a given $m$-level rook equivalence class.
+\end{quote}
+Their next sentence suggests a first step.
+\begin{quote}
+If $C$ is a singleton board, then perhaps counting the number of Ferrers
+boards $B$ with $l(B)=C$ would be a good start to this problem, but this
+too remains open.
+\end{quote}
+The first problem also appears in \cite[\S9.1, p.~29]{rook} and both in
+\cite[\S5, p.~654]{fps}. We weight each possible $C$ by the number of
+boards in its fiber. These weights can differ even at area three.
+
+A Ferrers board is a weakly increasing list of positive column heights with
+bottom edges aligned. Initial zero columns are padding. The empty board has
+width, height and area zero. For an integer $m\ge1$, group rows from below
+in levels of $m$, completing the top level by zeros. An $m$-level placement
+of $k$ rooks is a set of $k$ cells in distinct columns and distinct levels.
+Boards are equivalent when their placement counts agree for every $k$.
+A board is singleton if in each level at most one column occupies strictly
+between zero and $m$ cells. The list $l(B)$ of nonempty level totals from
+top to bottom is itself a singleton board \cite[Lemma~4.3]{rook}.
+
+Barrese \cite[\S2.2, p.~4]{weighted} also asks, in a rectangle with $n$
+columns and $n$ levels, \lq\lq given an ordered set of level numbers:
+$(l_1,l_2,\ldots,l_n)$, how many unique Ferrers boards have those specific
+level numbers.'' We keep the zero levels in this version.
+
+\section{A sum over root orders}
+Number levels $j=0,1,\ldots$ from the bottom. Write $L_j(A)$ for their
+cell counts, zero above the board. With $N$ levels, form the multiset
+\begin{equation}\label{roots}
+ S_N(A)=\{\!\{mj+L_j(A):0\le j<N\}\!\}.
+\end{equation}
+For an integer list $b$ and nonnegative integers $u,h$, define
+$F_m(b;u,h)$ by the following rule. An empty list has value one.
+For $b=(L,b')$ put $d=\min(m,h)$ and return zero if $L<0$ or $L>du$.
+Otherwise set
+\begin{equation}\label{transfer}
+ F_m(b;u,h)=
+ \begin{cases}
+ \displaystyle\sum_{v=0}^{\min(u,\lfloor L/m\rfloor)}
+ G(m-1,u-v,L-mv)\,F_m(b';v,h-m), & d=m,\\[4pt]
+ G(d,u,L)\,F_m(b';0,0), & d<m.
+ \end{cases}
+\end{equation}
+Here $G(a,w,r)$ counts weakly decreasing $a$-tuples in
+$\{0,\ldots,w\}$ of sum $r$. Equivalently it is
+$[q^r]\genfrac{[}{]}{0pt}{}{a+w}{a}_q$, the coefficient of $q^r$ in
+the Gaussian binomial. Indeed separating tuples whose first row has
+length $w$ gives the polynomial recurrence
+$P_{a,w}=P_{a,w-1}+q^wP_{a-1,w}$ for positive $a,w$, with
+$P_{0,w}=P_{a,0}=1$.
+
+\begin{theorem}[Class count in a rectangle]\label{main}
+Let $m\ge1$ be an integer, $B$ a Ferrers board of area $s$, and
+$N\ge\lceil s/m\rceil$, $u,h\ge0$ integers. The number $K_m(B;u,h)$
+of boards of width at most $u$ and height at most $h$ with the same
+$m$-level rook numbers as $B$ is
+\begin{equation}\label{class}
+ K_m(B;u,h)=\sum_y F_m\big((y_j-mj)_{0\le j<N};u,h\big),
+\end{equation}
+where $y$ ranges once over each distinct ordering of the totals of $B$
+in levels $0$ through $N-1$ from below, increased by $mj$ in level $j$,
+and $F_m$ is the row count in \eqref{transfer}.
+Taking $u=h=s$ counts the entire class.
+\end{theorem}
+
+\begin{proof}
+One rook can occupy any cell, so equivalent boards have the same area.
+A board of area $s$ has width and height at most $s$ and occupies at most
+$\lceil s/m\rceil$ levels. These bounds include the empty board.
+
+First compare two boards $A,B$ of area $s$. Use an auxiliary length
+$M\ge\max(N,s,1)$ so that both widths and level counts fit.
+Writing $r_{k,m}(A)$ for the placement counts, the level factorization
+\cite[Theorem~26, pp.~20--21]{bij} reads
+\[
+ \sum_{k=0}^M r_{k,m}(A)\prod_{i=0}^{M-k-1}(x-mi)
+   =\prod_{j=0}^{M-1}\big(x-m(M-1)+mj+L_j(A)\big).
+\]
+For the empty board both sides are the same falling factorial.
+The polynomials multiplying the counts are monic of distinct degrees,
+and counts past $M$ vanish. Thus equivalence means equality of the
+products. Subtracting their roots from $m(M-1)$ gives $S_M$ with
+multiplicities. Cancelling one copy of $mj$ for every $N\le j<M$
+on both sides gives exactly $S_N(A)=S_N(B)$. This cancellation
+allows $N$ to be smaller than the width.
+
+Every order $y$ prescribes the level totals $b_j=y_j-mj$. They sum to
+$s$, so any board with these totals and no higher cells has area $s$.
+It is therefore equivalent to $B$. Conversely each class member gives
+one such order, even when roots repeat.
+
+It remains to realize these totals by rows. Reading from below gives a
+weakly decreasing list of lengths, padded to $mN$ rows. Conversely the
+numbers of rows of length at least $i$, for $i=1,\ldots,u$, give the
+column heights in reverse order after zeros are removed. In a full
+level let $v$ be the last row length. Subtracting $v$ from the preceding
+$m-1$ rows leaves precisely a tuple counted by $G(m-1,u-v,L-mv)$.
+Adding $v$ back and appending the row of length $v$ reverses this step.
+All later rows have length at most $v$. When fewer than $m$ rows remain
+available, the $d$ available rows contribute $G(d,u,L)$ and every later
+row is zero. This proves \eqref{transfer}, including impossible lists
+and the unique empty continuation. Summing the disjoint counts gives
+\eqref{class}.
+\end{proof}
+
+\begin{example}
+For $m=2$ and $B=(3)$ take $N=2$. The shifted totals are $2,3$.
+Their two orders give bottom-up totals $(2,1)$ and $(3,0)$.
+The first forces row lengths $(1,1,1,0)$. The second allows
+$(3,0,0,0)$ and $(2,1,0,0)$. The class consists of $(3)$, $(1,1,1)$
+and $(1,2)$, of which just $(1,2)$ fits in a two-by-two square.
+\end{example}
+
+\section{Consequences}
+\begin{corollary}[Prescribed levels]\label{fib}
+For an integer $m\ge1$ and a list $C$ of $t$ positive integers, the number of
+normalized Ferrers boards with top-down nonempty $m$-level totals $C$
+equals the value $F_m(C^{\rm rev};U,mt)$ of the recurrence \eqref{transfer}.
+Here
+$C^{\rm rev}$ reverses the list and $U$ is the last entry of $C$
+(or zero for the empty list).
+For $n$ prescribed nonnegative top-down totals $D$ in a rectangle
+of width $n$ and height $mn$, the number is $F_m(D^{\rm rev};n,mn)$.
+\end{corollary}
+\begin{proof}
+The bottom total bounds the first row in the normalized case. In the
+rectangle the first row is bounded by $n$. The row decomposition in
+\eqref{transfer} now applies in either case.
+\end{proof}
+
+The prescribed count also follows from the chain case of Beck and
+Sanyal \cite[Corollary~6.4.4, pp.~219--220]{beck} or Konan's partition
+identity \cite[Theorem~1.11, (1.4), p.~4]{konan}.
+For $t$ complete levels with bottom-up totals $b_j$ and width at most $u$,
+extract the coefficient of $z^u\prod_{j=0}^{t-1}x_j^{b_j}$ in
+\[
+ \frac1{1-z}\prod_{j=0}^{t-1}\prod_{r=1}^m
+ \frac1{1-z(x_0\cdots x_{j-1})^m x_j^r}.
+\]
+Indeed each factor records the multiplicity of columns of height
+$mj+r$, and the first factor supplies zero columns.
+
+\begin{corollary}[Column input]\label{zone}
+For a Ferrers board of area $s$ and integer $m\ge1$, pad its column
+heights $c_i$ on the left to length $M\ge\max(1,s)$, with $0\le i<M$.
+Put $f_i=m\lfloor c_i/m\rfloor$. At the last index of each run of
+equal $f_i$, let $e_i$ be the sum of $c_k-f_k$ over that run, and
+put $e_i=0$ elsewhere. The multiset of $m(M-1-i)+f_i+e_i$ equals
+the multiset of $mj+L_j$ for $0\le j<M$, where $L_j$ counts cells
+in level $j$ from below. Thus these column data give the whole-class
+sum \eqref{class} at $N=M$ without any restriction on remainders.
+\end{corollary}
+\begin{proof}
+The zone factorization \cite[Theorem~2.1, p.~5]{rook} gives the same
+polynomial as the level factorization, with roots $mi-f_i-e_i$.
+Subtracting the roots from $m(M-1)$ proves the assertion.
+\end{proof}
+
+\paragraph{Relation to singleton enumeration.}
+For $m=1$ the class size is classical \cite{gjw}.
+For general $m$, \cite[Theorem~5.2]{rook} counts the singleton members.
+There is exactly one per realizable profile by \cite[Lemma~1]{bij}.
+The remaining boards contribute the excess over one in each positive
+summand of \eqref{class} with $u=h=s$.
+The $p$-weight and hit-number questions in \cite[\S6.2]{bij} concern
+statistics of placements beyond this enumeration of boards.
+
+\paragraph{Verification.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/RookClassCandidate.lean#L326}{\texttt{RookClassCandidate.universal\_formula}}
+gives the unrestricted count for all $m\ge1$ and $N\ge s+1$.
+Its roots in top-down order are $a_i=m(N-1)-y_{N-1-i}$. It keeps
+only orders decoding to a singleton profile with leading zero
+\cite[Proposition~4.4]{rook}. Every positive summand passes this test
+by Lemma~4.3 of \cite{rook} and $N>s$. Dropping empty top levels
+and bounding the first row by the bottom total leaves the count unchanged.
+The Lean declarations
+\href{https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/BarreseSourceNormalization.lean#L230}{\texttt{BarreseSourceNormalization.lOperator\_count}}
+and \href{https://github.com/the-omega-institute/trureturing/blob/dc44a77dcd06fef386d395ef43e4d94a8f7b7788/D5/S3/Combinatorics/Partitions/BarreseOrderedLevels.lean#L68}{\texttt{BarreseOrderedLevels.\allowbreak source2023\_count}}
+give the two counts in Corollary~\ref{fib}, respectively.
+The shorter padding, rectangle refinement and column formula have written
+proofs above. A separate finite check compares the class and rectangle
+counts with direct cell placements through area eight for $1\le m\le4$.
+
+\clearpage
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{weighted} K. Barrese, \emph{Weighted File Placements on Singleton Boards},
+\href{https://arxiv.org/abs/2312.10855v1}{arXiv:2312.10855v1} (2023).
+\href{https://math.colgate.edu/~integers/y58/y58.pdf}{Integers 24 (2024), \#A58}.
+\bibitem{rook} K. Barrese, N. Loehr, J. Remmel and B. E. Sagan,
+\emph{$m$-level rook placements},
+\href{https://arxiv.org/abs/1308.4081v1}{arXiv:1308.4081v1} (2013).
+\href{https://doi.org/10.1016/j.jcta.2014.01.006}{J. Combin. Theory Ser. A 124 (2014), 130--165}.
+\bibitem{bij} K. Barrese, N. Loehr, J. Remmel and B. E. Sagan,
+\emph{Bijections on $m$-level Rook Placements},
+\href{https://arxiv.org/abs/1508.05944v1}{arXiv:1508.05944v1} (2015).
+\href{https://doi.org/10.1016/j.ejc.2016.03.005}{European J. Combin. 57 (2016), 13--35}.
+\bibitem{fps} K. Barrese and B. E. Sagan,
+\emph{Bijections on $m$-level Rook Placements},
+\href{https://doi.org/10.46298/dmtcs.2430}{DMTCS Proc. AT (2014), 643--654}.
+\bibitem{beck} M. Beck and R. Sanyal,
+\href{https://matthbeck.github.io/papers/crt.pdf}{\emph{Combinatorial Reciprocity Theorems:
+An Invitation To Enumerative Geometric Combinatorics}}, AMS, 2018.
+\bibitem{gjw} J. R. Goldman, J. T. Joichi and D. E. White,
+\emph{Rook theory. I. Rook equivalence of Ferrers boards},
+\href{https://doi.org/10.1090/S0002-9939-1975-0429578-4}{Proc. Amer. Math. Soc. 52 (1975), 485--492}.
+\bibitem{konan} I. Konan, \emph{Systematic study of Schmidt-type partitions via weighted words},
+\href{https://arxiv.org/abs/2212.13555v2}{arXiv:2212.13555v2} (2023).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+
