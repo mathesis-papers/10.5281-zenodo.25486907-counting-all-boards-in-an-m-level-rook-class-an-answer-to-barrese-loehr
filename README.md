@@ -5,13 +5,15 @@
 We answer the problem of counting all boards in a rook class posed by Barrese, Loehr, Remmel and Sagan (arXiv:1508.05944v1, §6.2, p. 21) by summing counts of Ferrers boards with prescribed level totals. Each distinct order of the factorization roots contributes a Gaussian recurrence that counts the boards realizing that order. For area s and level size m, the sum needs only ⌈s/m⌉ roots and can count the members inside any rectangle.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25486908](https://doi.org/10.5281/zenodo.25486908)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25486907](https://doi.org/10.5281/zenodo.25486907)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [barrese-m-level-rook-equivalence-class](https://mathesis-omega-research.apps.chrono-ai.fun/papers/barrese-m-level-rook-equivalence-class?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/barrese-m-level-rook-equivalence-class?version=2
+Haobo Ma, Wenlin Zhang (2026). Counting all boards in an m-level rook class. An answer to Barrese, Loehr, Remmel and Sagan. Mathesis, version 2. https://doi.org/10.5281/zenodo.25486908
 
 ## Statement progress
 
